@@ -8,6 +8,7 @@ import {
 } from 'framer-motion'
 import useEmblaCarousel from 'embla-carousel-react'
 import { ReactLenis } from 'lenis/react'
+import * as THREE from 'three'
 import {
   ArrowRight,
   BrainCircuit,
@@ -17,23 +18,23 @@ import {
   Cloud,
   Code2,
   Database,
-  GitBranch,
+  Headset,
   Layers,
   Menu,
   MessageSquare,
   MonitorSmartphone,
-  Rocket,
+  SearchCheck,
   ShieldCheck,
   Sparkles,
-  Target,
   TestTube2,
+  TimerReset,
   Workflow,
   X,
 } from 'lucide-react'
 
 const navItems = [
   { label: 'Solucoes', href: '#servicos' },
-  { label: 'Como Funciona', href: '#como-funciona' },
+  { label: 'Processo', href: '#como-funciona' },
   { label: 'Resultados', href: '#resultados' },
   { label: 'Cases', href: '#cases' },
 ]
@@ -99,24 +100,32 @@ const services = [
 
 const processSteps = [
   {
-    title: 'Diagnostico',
-    text: 'Mapeamos objetivo, restricoes, integracoes e pontos de risco antes de propor arquitetura.',
-    icon: Target,
+    title: 'Discovery',
+    text: 'Entendemos o negocio, priorizamos processos e definimos o escopo do sistema customizavel.',
+    detail: 'Mapeamos regras, usuarios, integracoes e pontos de suporte para transformar a demanda em arquitetura executavel.',
+    icon: SearchCheck,
+    visual: 'discovery',
   },
   {
-    title: 'Plano de execucao',
-    text: 'Quebramos o produto em ciclos curtos, com backlog, criterios de aceite e marcos tecnicos.',
-    icon: GitBranch,
-  },
-  {
-    title: 'Squad em movimento',
-    text: 'Desenvolvimento, IA, QA e DevOps avancam juntos com demos, metricas e comunicacao clara.',
+    title: 'Arquitetura',
+    text: 'Desenhamos modulos, permissoes, dados e fluxos para a fabrica construir com previsibilidade.',
+    detail: 'A base nasce preparada para personalizacao por cliente, evolucao de funcionalidades e controle de qualidade.',
     icon: Workflow,
+    visual: 'architecture',
   },
   {
-    title: 'Operacao e escala',
-    text: 'Entregamos documentacao, observabilidade e sustentacao para o produto crescer sem atrito.',
-    icon: Rocket,
+    title: 'Sprint',
+    text: 'Construimos em ciclos curtos com validacao, testes e entregas incrementais do sistema.',
+    detail: 'Cada sprint gera uma parte utilizavel: telas, automacoes, APIs, ajustes de regra e demonstracoes para tomada de decisao.',
+    icon: TimerReset,
+    visual: 'sprint',
+  },
+  {
+    title: 'Suporte',
+    text: 'Publicamos, monitoramos e sustentamos a solucao para o cliente operar com seguranca.',
+    detail: 'Depois do go-live, mantemos evolucao, atendimento, observabilidade e melhorias continuas conforme o uso real.',
+    icon: Headset,
+    visual: 'support',
   },
 ]
 
@@ -504,33 +513,240 @@ function Services() {
   )
 }
 
+function createProcessObject(step) {
+  const group = new THREE.Group()
+  const pink = new THREE.MeshStandardMaterial({ color: 0xff5ba8, roughness: 0.36, metalness: 0.34 })
+  const violet = new THREE.MeshStandardMaterial({ color: 0x8b31ff, roughness: 0.32, metalness: 0.42 })
+  const glass = new THREE.MeshStandardMaterial({
+    color: 0xbdd9ff,
+    roughness: 0.12,
+    metalness: 0.1,
+    transparent: true,
+    opacity: 0.58,
+  })
+  const dark = new THREE.MeshStandardMaterial({ color: 0x0d1028, roughness: 0.48, metalness: 0.28 })
+  const green = new THREE.MeshStandardMaterial({ color: 0x5ef0b0, roughness: 0.34, metalness: 0.24 })
+  const softWhite = new THREE.MeshStandardMaterial({ color: 0xf5f4ff, roughness: 0.42, metalness: 0.08 })
+  const mutedPanel = new THREE.MeshStandardMaterial({ color: 0x1a2048, roughness: 0.5, metalness: 0.2 })
+
+  if (step.visual === 'discovery') {
+    const document = new THREE.Mesh(new THREE.BoxGeometry(0.88, 1.12, 0.08), mutedPanel)
+    document.position.set(-0.2, -0.04, -0.1)
+    document.rotation.z = 0.08
+
+    const documentFold = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.2, 0.09), glass)
+    documentFold.position.set(0.14, 0.44, -0.04)
+    documentFold.rotation.z = 0.08
+
+    ;[-0.2, 0.02, 0.24].forEach((y, index) => {
+      const line = new THREE.Mesh(new THREE.BoxGeometry(index === 1 ? 0.52 : 0.42, 0.035, 0.08), softWhite)
+      line.position.set(-0.22, y, 0.01)
+      line.rotation.z = 0.08
+      group.add(line)
+    })
+
+    const lensGlass = new THREE.Mesh(new THREE.CircleGeometry(0.5, 48), glass)
+    lensGlass.position.set(0.18, 0.03, 0.12)
+    const lens = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.065, 22, 88), pink)
+    lens.position.set(0.18, 0.03, 0.16)
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 0.74, 24), pink)
+    handle.rotation.z = -Math.PI / 4
+    handle.position.set(0.68, -0.46, 0.14)
+    group.add(document, documentFold, lensGlass, lens, handle)
+  }
+
+  if (step.visual === 'architecture') {
+    const positions = [
+      [-0.68, -0.18, 0],
+      [0, 0.38, 0],
+      [0.7, -0.12, 0],
+      [0.1, -0.66, 0],
+    ]
+    positions.forEach((position, index) => {
+      const module = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.42), index === 1 ? pink : glass)
+      module.position.set(...position)
+      group.add(module)
+    })
+    const lineMaterial = new THREE.LineBasicMaterial({ color: 0xff7dbd, transparent: true, opacity: 0.74 })
+    const linePoints = positions.map(([x, y, z]) => new THREE.Vector3(x, y, z))
+    group.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(linePoints), lineMaterial))
+  }
+
+  if (step.visual === 'sprint') {
+    const board = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.92, 0.1), mutedPanel)
+    board.position.set(0.14, -0.04, -0.08)
+
+    ;[-0.26, 0.08, 0.42].forEach((x, column) => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.68, 0.07), dark)
+      rail.position.set(x, -0.04, 0.01)
+      group.add(rail)
+
+      ;[0.18, -0.04, -0.26].forEach((y, row) => {
+        const card = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.09, 0.08), row === column ? pink : glass)
+        card.position.set(x, y, 0.1)
+        group.add(card)
+      })
+    })
+
+    const timerRing = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.045, 22, 72), softWhite)
+    timerRing.position.set(-0.62, 0.42, 0.18)
+    const timerButton = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.08), pink)
+    timerButton.position.set(-0.62, 0.79, 0.18)
+    const timerHand = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.26, 0.05), green)
+    timerHand.position.set(-0.52, 0.5, 0.22)
+    timerHand.rotation.z = -0.82
+    group.add(board, timerRing, timerButton, timerHand)
+  }
+
+  if (step.visual === 'support') {
+    const chat = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.66, 0.08), mutedPanel)
+    chat.position.set(0.12, 0.04, -0.18)
+    const chatTail = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.18, 0.08), mutedPanel)
+    chatTail.position.set(-0.24, -0.36, -0.18)
+    chatTail.rotation.z = 0.68
+
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.065, 24, 88), violet)
+    ring.position.set(0, 0.08, 0.08)
+    const leftPad = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.46, 0.18), pink)
+    const rightPad = leftPad.clone()
+    leftPad.position.set(-0.58, -0.03, 0.15)
+    rightPad.position.set(0.58, -0.03, 0.15)
+
+    const mic = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.52, 16), green)
+    mic.rotation.z = Math.PI / 2.8
+    mic.position.set(0.42, -0.43, 0.16)
+    const micTip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 24, 24), green)
+    micTip.position.set(0.16, -0.55, 0.16)
+    group.add(chat, chatTail, ring, leftPad, rightPad, mic, micTip)
+  }
+
+  return group
+}
+
+function ProcessVisual({ activeStep }) {
+  const canvasRef = useRef(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (!canvas) return undefined
+
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6))
+
+    const scene = new THREE.Scene()
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100)
+    camera.position.set(0, 0.15, 4.6)
+
+    const group = createProcessObject(activeStep)
+    group.rotation.x = -0.14
+    scene.add(group)
+
+    const ambient = new THREE.AmbientLight(0xffffff, 1.25)
+    const key = new THREE.DirectionalLight(0xffd4ec, 2.4)
+    key.position.set(2.8, 3.2, 4)
+    const fill = new THREE.PointLight(0x35d7ff, 1.3, 7)
+    fill.position.set(-2.4, -1, 2)
+    scene.add(ambient, key, fill)
+
+    const grid = new THREE.GridHelper(7, 14, 0x3a1659, 0x171124)
+    grid.position.y = -1.18
+    grid.material.transparent = true
+    grid.material.opacity = 0.32
+    scene.add(grid)
+
+    const resize = () => {
+      const { clientWidth, clientHeight } = canvas
+      renderer.setSize(clientWidth, clientHeight, false)
+      camera.aspect = clientWidth / clientHeight
+      camera.updateProjectionMatrix()
+    }
+
+    let frame = 0
+    const animateScene = () => {
+      const elapsed = performance.now()
+      group.rotation.y = Math.sin(elapsed * 0.001) * 0.16
+      group.position.y = Math.sin(elapsed * 0.0014) * 0.05
+      renderer.render(scene, camera)
+      frame = window.requestAnimationFrame(animateScene)
+    }
+
+    resize()
+    window.addEventListener('resize', resize)
+    animateScene()
+
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('resize', resize)
+      scene.traverse((object) => {
+        if (object.geometry) object.geometry.dispose()
+        if (object.material) {
+          const materials = Array.isArray(object.material) ? object.material : [object.material]
+          materials.forEach((material) => material.dispose())
+        }
+      })
+      renderer.dispose()
+    }
+  }, [activeStep])
+
+  return <canvas className="process-canvas" ref={canvasRef} aria-label={`Visual 3D da etapa ${activeStep.title}`} />
+}
+
 function Process() {
+  const [active, setActive] = useState(0)
+  const activeStep = processSteps[active]
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setActive((current) => (current + 1) % processSteps.length)
+    }, 3000)
+    return () => window.clearTimeout(timer)
+  }, [active])
+
   return (
-    <section className="section process-section" id="como-funciona">
-      <div className="container process-layout">
-        <Reveal className="section-heading sticky-heading">
-          <span className="section-eyebrow">Como funciona</span>
-          <h2>Um processo direto, com engenharia participando desde o inicio.</h2>
-          <p>
-            A execucao fica visivel em todas as etapas: backlog, decisoes
-            tecnicas, riscos, demos e proximos passos.
-          </p>
+    <section className="process-section" id="como-funciona">
+      <div className="container process-container">
+        <Reveal className="process-heading">
+          <span className="solutions-pill"><span className="solutions-dot" aria-hidden="true" /> Processo</span>
+          <h2>Metodologia ágil para criar sistemas customizáveis</h2>
+          <p>Como a FourCode transforma necessidade em software sob medida com sustentação contínua.</p>
         </Reveal>
 
-        <div className="process-list">
+        <div className="process-steps" role="tablist" aria-label="Etapas do processo FourCode">
           {processSteps.map((step, index) => {
             const Icon = step.icon
             return (
-              <Reveal className="process-item" key={step.title} delay={index * 0.06}>
-                <span className="step-number">0{index + 1}</span>
-                <Icon aria-hidden="true" />
-                <div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </div>
-              </Reveal>
+              <button
+                className="process-step-card"
+                data-active={active === index}
+                key={step.title}
+                onClick={() => setActive(index)}
+                role="tab"
+                type="button"
+                aria-selected={active === index}
+              >
+                <span className="process-step-icon"><Icon aria-hidden="true" /></span>
+                <strong>0{index + 1}</strong>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+                {active === index && <span className="process-step-fill" />}
+              </button>
             )
           })}
+        </div>
+
+        <div className="process-visual-panel">
+          <ProcessVisual activeStep={activeStep} />
+          <motion.div
+            className="process-explanation"
+            key={activeStep.title}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32 }}
+          >
+            <span>{activeStep.title}</span>
+            <h3>{activeStep.text}</h3>
+            <p>{activeStep.detail}</p>
+          </motion.div>
         </div>
       </div>
     </section>
