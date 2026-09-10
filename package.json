@@ -14,6 +14,7 @@
     "vite": "^8.1.1"
   },
   "dependencies": {
+    "@animatorkit/editor": "file:animatorkit-editor-0.3.2.tgz",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.42.2",
     "lenis": "^1.3.25",

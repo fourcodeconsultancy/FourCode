@@ -25,7 +25,6 @@ import {
   MonitorSmartphone,
   SearchCheck,
   ShieldCheck,
-  Sparkles,
   TestTube2,
   TimerReset,
   Workflow,
@@ -138,27 +137,130 @@ const metrics = [
 
 const cases = [
   {
-    area: 'Plataforma SaaS',
-    title: 'MVP B2B com billing, painel admin e API publica',
-    text: 'Arquitetura modular, autenticacao, planos de assinatura e telemetria desde o primeiro release.',
-    stack: ['React', 'Node.js', 'PostgreSQL', 'Stripe'],
-    result: 'Primeira versao pronta para pilotos comerciais em 8 semanas.',
+    client: 'Santander',
+    initials: 'SA',
+    area: 'Plataforma de Capitalização',
+    category: 'Fintech',
+    year: '2026',
+    title: 'Santander Capitalização',
+    text: 'Redesenhamos a jornada de contratação e gestão de títulos com uma arquitetura modular, segura e preparada para alto volume transacional.',
+    image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=82',
+    logo: 'https://www.google.com/s2/favicons?domain=santander.com.br&sz=128',
+    stack: ['React', 'Node.js', 'PostgreSQL', 'AWS'],
+    metrics: [
+      { value: '-38%', label: 'tempo de contratacao' },
+      { value: '2.4x', label: 'mais conversao' },
+      { value: '99.99%', label: 'disponibilidade' },
+    ],
   },
   {
-    area: 'Automacao com IA',
-    title: 'Triagem inteligente para operacao de atendimento',
-    text: 'Classificacao automatica, busca semantica e fila priorizada conectadas ao CRM existente.',
-    stack: ['OpenAI', 'Python', 'Vector DB', 'APIs'],
-    result: 'Reducao de gargalos operacionais e base pronta para agentes autonomos.',
+    client: 'Porto',
+    initials: 'PO',
+    area: 'Meios de pagamento',
+    category: 'Payments',
+    year: '2025',
+    title: 'Meios de pagamento para jornadas digitais',
+    text: 'Estruturamos integrações, conciliação e experiência de checkout para uma operação financeira com alta disponibilidade e rastreabilidade.',
+    image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=82',
+    logo: 'https://www.google.com/s2/favicons?domain=portoseguro.com.br&sz=128',
+    stack: ['TypeScript', 'Node.js', 'Redis', 'Azure'],
+    metrics: [
+      { value: '-29%', label: 'falhas operacionais' },
+      { value: '3.1x', label: 'mais velocidade no fluxo' },
+      { value: '99.95%', label: 'disponibilidade' },
+    ],
   },
   {
-    area: 'Modernizacao',
-    title: 'Desacoplamento progressivo de sistema legado',
-    text: 'Novas APIs, testes de contrato e observabilidade para evoluir sem interromper a rotina do time.',
-    stack: ['.NET', 'Docker', 'Azure', 'CI/CD'],
-    result: 'Menos risco em deploys e evolucao por dominios independentes.',
+    client: 'SolarShare',
+    initials: 'SS',
+    area: 'Blockchain com Marketplace',
+    category: 'Energytech',
+    year: '2024',
+    title: 'Blockchain para marketplace de energia',
+    text: 'Criamos a experiência de compra, gestão e rastreio de ativos solares tokenizados, conectando marketplace, carteira e operação de energia.',
+    image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=82',
+    logo: 'https://www.google.com/s2/favicons?domain=solarshare.io&sz=128',
+    stack: ['Next.js', 'Solidity', 'GraphQL', 'AWS'],
+    metrics: [
+      { value: '6 sem.', label: 'primeiro MVP' },
+      { value: '+41%', label: 'conversao no marketplace' },
+      { value: '12k', label: 'ativos monitorados' },
+    ],
+  },
+  {
+    client: 'ExoWorlds',
+    initials: 'EX',
+    area: 'NFT Game',
+    category: 'GameFi',
+    year: '2023',
+    title: 'Ecossistema NFT para game online',
+    text: 'Desenvolvemos módulos de inventário, marketplace e autenticação Web3 para conectar experiência de jogo, comunidade e economia digital.',
+    image: 'https://images.unsplash.com/photo-1614680376739-414d95ff43df?auto=format&fit=crop&w=1200&q=82',
+    logo: 'https://cdn1.epicgames.com/spt-assets/ef8b93fe96e148f68c3f915c286c1e6e/exoworlds-5b1rn.png',
+    stack: ['React', 'Web3', 'Node.js', 'MongoDB'],
+    metrics: [
+      { value: '18k', label: 'itens digitais' },
+      { value: '2.7x', label: 'mais retenção' },
+      { value: '9', label: 'contratos integrados' },
+    ],
+  },
+  {
+    client: 'Sírio Libanês',
+    initials: 'SL',
+    area: 'Arquitetura FHIR',
+    category: 'Healthtech',
+    year: '2023',
+    title: 'Arquitetura FHIR para interoperabilidade',
+    text: 'Estruturamos integrações clínicas com padrões FHIR, governança de dados e serviços preparados para evolução segura da jornada hospitalar.',
+    image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=82',
+    logo: 'https://www.google.com/s2/favicons?domain=hospitalsiriolibanes.org.br&sz=128',
+    stack: ['FHIR', 'Java', 'PostgreSQL', 'Kubernetes'],
+    metrics: [
+      { value: '32%', label: 'menos retrabalho' },
+      { value: '4.8/5', label: 'satisfação interna' },
+      { value: '99.9%', label: 'uptime do fluxo' },
+    ],
+  },
+  {
+    client: 'Techware',
+    initials: 'TW',
+    area: 'Plataforma com AI',
+    category: 'IA',
+    year: '2022',
+    title: 'Plataforma operacional com inteligência artificial',
+    text: 'Conectamos automações, indicadores e modelos de IA em uma plataforma para reduzir tarefas manuais e apoiar decisões recorrentes.',
+    image: 'https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=1200&q=82',
+    logo: 'https://www.google.com/s2/favicons?domain=techware.com.br&sz=128',
+    stack: ['Python', 'OpenAI', 'TensorFlow', 'Docker'],
+    metrics: [
+      { value: '71%', label: 'automação de rotinas' },
+      { value: '-63%', label: 'tempo de resposta' },
+      { value: '92%', label: 'precisão assistida' },
+    ],
+  },
+  {
+    client: 'Gaviões',
+    initials: 'GA',
+    area: 'AI Facial',
+    category: 'Visão computacional',
+    year: '2026',
+    title: 'Reconhecimento facial com IA',
+    text: 'Criamos um fluxo de validação facial com cadastro, auditoria e monitoramento para apoiar operações de acesso com mais controle.',
+    image: 'https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&w=1200&q=82',
+    logo: 'https://www.google.com/s2/favicons?domain=lojagavioes.com.br&sz=128',
+    stack: ['Python', 'OpenCV', 'React', 'PostgreSQL'],
+    metrics: [
+      { value: '94%', label: 'acurácia assistida' },
+      { value: '-48%', label: 'tempo de validação' },
+      { value: '24/7', label: 'monitoramento' },
+    ],
   },
 ]
+
+const makeLogoFallback = (initials) =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="14" fill="#151522"/><text x="48" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="800" fill="#ffffff">${initials}</text></svg>`,
+  )}`
 
 const heroTechRows = [
   [
@@ -799,6 +901,7 @@ function Results() {
 function Cases() {
   const [active, setActive] = useState(0)
   const current = cases[active]
+  const currentCase = String(active + 1).padStart(2, '0')
 
   const goTo = (direction) => {
     setActive((value) => (value + direction + cases.length) % cases.length)
@@ -806,24 +909,46 @@ function Cases() {
 
   return (
     <section className="section cases-section" id="cases">
-      <div className="container">
-        <Reveal className="section-heading">
-          <span className="section-eyebrow">Cases</span>
-          <h2>Exemplos de entregas que uma fabrica moderna precisa dominar.</h2>
+      <div className="container cases-container">
+        <Reveal className="cases-header">
+          <div>
+            <span className="cases-eyebrow">
+              <span aria-hidden="true" />
+              Cases
+              <small>/</small>
+              Impacto em producao
+            </span>
+            <h2>Tecnologia que move negócios.</h2>
+          </div>
         </Reveal>
 
         <Reveal className="case-carousel">
           <div className="case-selector" role="tablist" aria-label="Selecionar case">
             {cases.map((item, index) => (
               <button
-                key={item.area}
+                key={item.client}
                 type="button"
                 role="tab"
                 aria-selected={active === index}
-                className={active === index ? 'active' : ''}
+                className={`case-option${active === index ? ' active' : ''}`}
                 onClick={() => setActive(index)}
               >
-                {item.area}
+                <span className="case-option-logo">
+                  <img
+                    src={item.logo}
+                    alt=""
+                    loading="lazy"
+                    onError={(event) => {
+                      event.currentTarget.onerror = null
+                      event.currentTarget.src = makeLogoFallback(item.initials)
+                    }}
+                  />
+                </span>
+                <span className="case-option-copy">
+                  <strong>{item.client}</strong>
+                  <small>{item.area}</small>
+                </span>
+                <ArrowRight aria-hidden="true" />
               </button>
             ))}
           </div>
@@ -835,17 +960,31 @@ function Cases() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35 }}
           >
-            <span>{current.area}</span>
-            <h3>{current.title}</h3>
-            <p>{current.text}</p>
-            <div className="case-stack">
-              {current.stack.map((item) => (
-                <small key={item}>{item}</small>
-              ))}
+            <div className="case-media">
+              <img src={current.image} alt="" loading="lazy" />
+              <div className="case-media-glow" aria-hidden="true" />
             </div>
-            <div className="case-result">
-              <Sparkles aria-hidden="true" />
-              <strong>{current.result}</strong>
+            <div className="case-panel">
+              <div className="case-meta">
+                <span>{current.category}</span>
+                <span>{current.year}</span>
+                <span>Case {currentCase}</span>
+              </div>
+              <h3>{current.title}</h3>
+              <p>{current.text}</p>
+              <div className="case-metrics">
+                {current.metrics.map((metric) => (
+                  <div className="case-metric" key={metric.label}>
+                    <strong>{metric.value}</strong>
+                    <span>{metric.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="case-stack">
+                {current.stack.map((item) => (
+                  <small key={item}>{item}</small>
+                ))}
+              </div>
             </div>
           </motion.article>
 
@@ -885,6 +1024,10 @@ function Contact() {
             <span><CheckCircle2 aria-hidden="true" /> Diagnostico inicial</span>
             <span><CheckCircle2 aria-hidden="true" /> Roadmap de MVP</span>
             <span><CheckCircle2 aria-hidden="true" /> Estimativa de squad</span>
+          </div>
+          <div className="contact-legal">
+            <span>CNPJ</span>
+            <strong>56.635.004/0001-09</strong>
           </div>
         </Reveal>
 
